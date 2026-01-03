@@ -1,0 +1,38 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": "$uid === auth.uid"
+      }
+    },
+    "groups": {
+      "$groupId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || root.child('groups/' + $groupId + '/ownerId').val() === auth.uid)",
+        "slots": {
+          "$slotId": {
+            ".write": "auth != null && (root.child('groups/' + $groupId + '/members/' + auth.uid).exists() || root.child('groups/' + $groupId + '/ownerId').val() === auth.uid)"
+          }
+        },
+        "members": {
+          "$memberId": {
+            ".write": "auth != null && ($memberId === auth.uid || root.child('groups/' + $groupId + '/ownerId').val() === auth.uid)"
+          }
+        }
+      }
+    },
+    "invitations": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "notifications": {
+      "$userId": {
+        ".read": "auth != null && $userId === auth.uid",
+        ".write": "auth != null"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "slotly",
+  "version": "1.0.0",
+  "description": "A minimal slot management app with real-time updates and push notifications",
+  "main": "index.js",
+  "scripts": {
+    "serve": "firebase emulators:start",
+    "deploy": "firebase deploy",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:functions": "firebase deploy --only functions",
+    "deploy:database": "firebase deploy --only database"
+  },
+  "keywords": [
+    "firebase",
+    "realtime",
+    "notifications",
+    "slot-management"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "firebase-tools": "^13.0.0"
+  },
+  "dependencies": {
+    "firebase": "^12.6.0"
+  }
+}
