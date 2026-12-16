@@ -4,6 +4,8 @@ A minimal, dark-mode-first single-page web app where a tiny private group can cr
 
 Built with Firebase Realtime Database and Firebase Cloud Messaging (FCM).
 
+**[🌐 Live Demo](https://slotly-b721.web.app)** — invite-only functionality may require a pairing code.
+
 ## Features
 
 - ✨ **Real-time slot management** - Create, claim, and release slots instantly
